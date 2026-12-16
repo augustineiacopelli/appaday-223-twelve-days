@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/223.png">
+<meta name="apple-mobile-web-app-title" content="TwelveDays">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="https://augustineiacopelli.github.io/appaday/manifests/223.webmanifest">
+<script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
+<title>Twelve Days Companion | AppADay 223</title>
+<meta name="description" content="Walk your family through the twelve days of Christmas, December 25 to Epiphany. Each day has the feast or saint, a family tradition, a short prayer and the carol verse with its running gift tally.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1b1030; --surface:#2a1b48; --surface2:#33225a; --line:#46316f;
+  --text:#f2ecfa; --muted:#bfb2d8; --accent:#6A4C93; --accent-text:#d5c2f7;
+  --gold:#C9A227; --gold-text:#ecca5c; --green:#2E6B4F; --green-text:#8fd4b1;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--text);font-family:var(--sans);line-height:1.5;
+  background:radial-gradient(120% 50% at 50% -10%,#41276f 0%,var(--bg) 65%) fixed,var(--bg);overflow-x:hidden}
+a{color:var(--accent-text)}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);line-height:1.1}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 1rem}
+header.top{position:sticky;top:0;z-index:20;background:rgba(27,16,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.row1{display:flex;align-items:center;gap:.5rem;min-height:52px;padding-top:env(safe-area-inset-top)}
+.back{color:var(--muted);text-decoration:none;font-size:.85rem;min-height:44px;display:inline-flex;align-items:center;padding-right:.4rem}
+.brand{flex:1;min-width:0;font-family:var(--serif);font-weight:700;font-size:1.45rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted)}
+.iconbtn:hover{background:var(--surface)}
+.row2{display:flex;gap:.35rem;padding-bottom:.45rem;align-items:center}
+.tab{min-height:44px;padding:0 .9rem;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;font-size:.9rem}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.sp{flex:1}
+.tool{min-height:44px;padding:0 .8rem;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--accent-text);font-weight:600;font-size:.85rem}
+main{flex:1;padding:1rem 0 1.5rem}
+.banner{border-radius:14px;padding:.7rem .9rem;background:var(--surface);border:1px solid var(--line);margin-bottom:.9rem;font-size:.95rem}
+.banner b{color:var(--gold-text)}
+.banner.epi{border-color:var(--gold);background:#352a14}
+.banner button{margin-top:.5rem;min-height:44px;padding:0 1rem;border-radius:22px;border:1px solid var(--gold);background:transparent;color:var(--gold-text);font-weight:600}
+.ribbon{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-bottom:.8rem}
+.dotb{min-height:46px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;padding:2px}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--muted);background:transparent}
+.dotb.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.dotb.today .dot{box-shadow:0 0 0 3px var(--gold-text)}
+.dotb.sel .dot{border-color:var(--text);color:var(--text)}
+.dotb.done.sel .dot{border-color:var(--text)}
+.dotb.k13 .dot{border-color:var(--gold)}
+.dotb.k13.done .dot{background:var(--gold);color:#2b2038}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.1rem 1rem}
+.kicker{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text);font-weight:700}
+.card h2{font-size:2rem;margin:.25rem 0 .1rem;overflow-wrap:anywhere}
+.rank{font-size:.8rem;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);font-style:italic;margin-top:.3rem}
+.sec{margin-top:.9rem}
+.sec h4{font-family:var(--sans);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin-bottom:.15rem}
+.sec p{margin:0}
+.prayer{font-family:var(--serif);font-size:1.25rem;font-style:italic;line-height:1.3}
+.prayer span{display:block}
+.actions{display:flex;gap:.5rem;margin-top:1rem;align-items:center}
+.btn{min-height:46px;border-radius:23px;border:1px solid var(--line);background:transparent;padding:0 1rem;font-weight:600}
+.btn.main{flex:1;background:var(--green);border-color:var(--green);color:#fff}
+.btn.main.on{background:transparent;border-color:var(--green-text);color:var(--green-text)}
+.btn.main:disabled{background:transparent;border-color:var(--line);color:var(--muted);cursor:default}
+.btn:disabled{opacity:.55}
+.tally{margin-top:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem}
+.pips{display:flex;gap:3px}
+.pip{flex:1;min-width:0;height:26px;border-radius:6px;background:transparent;border:1px solid var(--line);font-size:.7rem;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.pip.lit{background:#3b2a66;color:var(--text)}
+.pip.cur{background:var(--gold);border-color:var(--gold);color:#2b2038;font-weight:700}
+.tline{margin-top:.5rem;font-size:.9rem;color:var(--muted)}
+.tline b{color:var(--gold-text)}
+.verse{margin-top:.9rem;padding:.9rem 1rem;border-left:4px solid var(--gold);background:var(--surface);border-radius:0 14px 14px 0;font-family:var(--serif);font-size:1.25rem;line-height:1.3}
+.verse em{color:var(--gold-text);font-style:normal;font-weight:700}
+.list{display:flex;flex-direction:column;gap:.45rem}
+.item{display:flex;gap:.7rem;align-items:center;text-align:left;width:100%;min-height:56px;padding:.5rem .8rem;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.item .dot{flex:none}
+.item.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+.item .t{min-width:0}
+.item .t b{display:block;overflow-wrap:anywhere}
+.item .t small{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:1rem 0 calc(1rem + env(safe-area-inset-bottom));font-size:.82rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(10,5,22,.72);display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 12px) 12px 12px;overflow-y:auto}
+.overlay.open{display:flex}
+.sheet{width:100%;max-width:520px;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:1.1rem}
+.sheet h3{font-size:1.6rem;margin-bottom:.6rem}
+.sheet label.opt{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.sheet input[type=radio]{width:22px;height:22px;accent-color:var(--gold)}
+.sheet p{margin:.5rem 0;font-size:.9rem;color:var(--muted)}
+.sheet .row{display:flex;gap:.5rem;margin-top:.8rem;flex-wrap:wrap}
+.danger{border-color:#b5483c;color:#ffb4a8}
+.confirm{margin-top:.6rem;padding:.8rem;border:1px solid #b5483c;border-radius:12px;background:#3a1a22}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:var(--gold);color:#2b2038;font-weight:700;padding:.5rem 1rem;border-radius:20px;z-index:60;display:none}
+.toast.show{display:block}
+#printview{display:none}
+@media(max-width:430px){.brand{font-size:1.05rem}.card h2{font-size:1.75rem}}
+@media print{
+  body{background:#fff;color:#000;display:block}
+  header.top,main,footer,.overlay,.toast{display:none!important}
+  #printview{display:block;font-family:Georgia,serif;font-size:9pt;line-height:1.25}
+  #printview h1{font-size:16pt;margin:0 0 2pt}
+  #printview .sub{font-size:9pt;margin-bottom:6pt}
+  #printview .pr{border-top:1px solid #999;padding:3pt 0;break-inside:avoid}
+  #printview .pr b{font-size:10pt}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="row1">
+    <a class="back" href="https://augustineiacopelli.github.io/appaday/">&larr; AppADay</a>
+    <div class="brand">Twelve Days Companion</div>
+    <button class="iconbtn" id="gear" aria-label="Settings" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+  <div class="row2" role="tablist">
+    <button class="tab" id="tabToday" role="tab" type="button">Today</button>
+    <button class="tab" id="tabBrowse" role="tab" type="button">Browse</button>
+    <span class="sp"></span>
+    <button class="tool" id="btnShare" type="button">Share</button>
+    <button class="tool" id="btnPrint" type="button">Print</button>
+  </div>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap"><a href="https://augustineiacopelli.github.io/appaday/">Back to the AppADay portfolio</a><span>Version 2026-12-16.1</span></div></footer>
+
+<div class="overlay" id="settings" role="dialog" aria-modal="true" aria-label="Settings"><div class="sheet">
+  <h3>Settings</h3>
+  <div role="radiogroup" aria-label="Calendar">
+    <p><b>Calendar</b></p>
+    <label class="opt"><input type="radio" name="cal" value="us"> United States (Epiphany on the Sunday, Jan 2 to 8)</label>
+    <label class="opt"><input type="radio" name="cal" value="universal"> Universal (Epiphany on January 6)</label>
+  </div>
+  <p id="testDateLine" style="display:none"></p>
+  <div class="row"><button class="btn danger" id="resetAsk" type="button">Reset progress</button></div>
+  <div class="confirm" id="resetConfirm" style="display:none"><p style="color:var(--text);margin:0 0 .5rem">Erase every checkmark for every season? This cannot be undone.</p>
+    <div class="row" style="margin-top:0"><button class="btn" id="resetNo" type="button">Keep it</button><button class="btn danger" id="resetYes" type="button">Erase progress</button></div></div>
+  <p>About: the carol text is public domain. The feast notes, traditions and prayers are original to this app. Calendar dates follow the Roman rite and are computed on your device, so nothing is sent anywhere. Your checkmarks stay on this device.</p>
+  <div class="row"><button class="btn main" id="closeSet" type="button">Done</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="printview" aria-hidden="true"></div>
+
+<script id="TD_CORE">
+var TD = (function(){
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var ORD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth'];
+  var GIFTS=['','a partridge in a pear tree','two turtle doves','three French hens','four calling birds','five gold rings','six geese a-laying','seven swans a-swimming','eight maids a-milking','nine ladies dancing','ten lords a-leaping','eleven pipers piping','twelve drummers drumming'];
+  function p2(n){return (n<10?'0':'')+n;}
+  function mk(y,m,d){return y+'-'+p2(m)+'-'+p2(d);}
+  function parse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;var y=+m[1],mo=+m[2],d=+m[3];var t=new Date(Date.UTC(y,mo-1,d));if(t.getUTCFullYear()!==y||t.getUTCMonth()!==mo-1||t.getUTCDate()!==d)return null;return {y:y,m:mo,d:d};}
+  function ms(s){var o=parse(s);return Date.UTC(o.y,o.m-1,o.d);}
+  function dow(s){return new Date(ms(s)).getUTCDay();}
+  function add(s,n){var t=new Date(ms(s)+n*864e5);return mk(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());}
+  function diff(a,b){return Math.round((ms(b)-ms(a))/864e5);}
+  function label(s){var o=parse(s);return WD[dow(s)]+', '+MON[o.m-1]+' '+o.d;}
+  function short(s){var o=parse(s);return MS[o.m-1]+' '+o.d;}
+  function holyFamily(y){
+    if(dow(mk(y,12,25))===0)return mk(y,12,30);
+    for(var d=26;d<=31;d++)if(dow(mk(y,12,d))===0)return mk(y,12,d);
+  }
+  function epiphany(sy,cal){
+    var y=sy+1;
+    if(cal==='universal')return mk(y,1,6);
+    for(var d=2;d<=8;d++)if(dow(mk(y,1,d))===0)return mk(y,1,d);
+  }
+  function baptism(sy,cal){
+    var e=epiphany(sy,cal),o=parse(e);
+    if(cal!=='universal'&&o.d>=7)return add(e,1);
+    var w=dow(e);return add(e,w===0?7:7-w);
+  }
+  function seasonInfo(t,cal){
+    var o=parse(t),y=o.y,jan6=mk(y,1,6);
+    if(o.m===12&&o.d>=25)return {window:'day',sy:y,n:o.d-24};
+    if(o.m===1){
+      var sy=y-1,epi=epiphany(sy,cal),bap=baptism(sy,cal);
+      if(o.d<=5)return {window:'day',sy:sy,n:7+o.d,baptism:bap};
+      if(t>=jan6&&t<=(epi>jan6?epi:jan6))return {window:'epiphany',sy:sy,n:13,baptism:bap};
+      if(t<=bap)return {window:'after',sy:sy,n:13,baptism:bap};
+    }
+    return {window:'before',sy:y,n:1,days:diff(t,mk(y,12,25))};
+  }
+  var BASE={
+    '12-25':['nativity','Nativity of the Lord (Christmas)','Solemnity'],
+    '12-26':['stephen','St. Stephen, first martyr','Feast'],
+    '12-27':['john','St. John, Apostle and Evangelist','Feast'],
+    '12-28':['innocents','The Holy Innocents, martyrs','Feast'],
+    '12-29':['becket','St. Thomas Becket, bishop and martyr','Optional memorial'],
+    '12-30':['octave6','Sixth Day of the Octave of Christmas','Day in the Octave'],
+    '12-31':['sylvester','St. Sylvester I, pope (and New Year\'s Eve)','Optional memorial'],
+    '01-01':['mary','Mary, the Holy Mother of God','Solemnity'],
+    '01-02':['basil','Sts. Basil the Great and Gregory Nazianzen','Memorial'],
+    '01-03':['holyname','The Most Holy Name of Jesus','Optional memorial'],
+    '01-06':['epiphany','Epiphany of the Lord','Solemnity']
+  };
+  function baseFeast(s,cal){
+    var o=parse(s),k=p2(o.m)+'-'+p2(o.d),b=BASE[k];
+    if(k==='01-04')return cal==='universal'?{key:'weekday',name:'Weekday of Christmas time',rank:'Weekday'}:{key:'seton',name:'St. Elizabeth Ann Seton',rank:'Memorial (US)'};
+    if(k==='01-05')return cal==='universal'?{key:'twelfthnight',name:'Eve of Epiphany (Twelfth Night)',rank:'Weekday'}:{key:'neumann',name:'St. John Neumann',rank:'Memorial (US)'};
+    if(b)return {key:b[0],name:b[1],rank:b[2]};
+    return {key:'weekday',name:'Weekday of Christmas time',rank:'Weekday'};
+  }
+  function feastFor(s,cal){
+    var o=parse(s),sy=o.m===12?o.y:o.y-1,f=baseFeast(s,cal),res={key:f.key,name:f.name,rank:f.rank,note:''};
+    if(o.m===12&&s===holyFamily(sy)){
+      res={key:'holyfamily',name:'The Holy Family of Jesus, Mary and Joseph',rank:'Feast',note:'Also remembered: '+f.name+'.'};
+    }
+    if(o.m===1&&o.d>=2&&o.d<=8){
+      if(s===epiphany(sy,cal)){
+        res={key:'epiphany',name:'Epiphany of the Lord',rank:'Solemnity',note:f.key==='epiphany'?'':'Also remembered: '+f.name+'.'};
+      }else if(s===baptism(sy,cal)){
+        res={key:'baptism',name:'Baptism of the Lord',rank:'Feast',note:''};
+      }
+    }
+    if(o.m===1&&o.d>=9&&o.d<=13&&s===baptism(sy,cal))res={key:'baptism',name:'Baptism of the Lord',rank:'Feast',note:''};
+    return res;
+  }
+  function giftsOnDay(n){return n*(n+1)/2;}
+  function giftsThrough(n){return n*(n+1)*(n+2)/6;}
+  function verse(n){
+    if(n<1||n>12)return 'The Magi opened their treasures and offered him gifts: gold, frankincense, and myrrh.';
+    var parts=[],i;
+    for(i=n;i>=2;i--)parts.push(GIFTS[i]);
+    var tail=n===1?GIFTS[1]+'.':'and '+GIFTS[1]+'.';
+    return 'On the '+ORD[n]+' day of Christmas my true love gave to me: '+(parts.length?parts.join(', ')+', ':'')+tail;
+  }
+  function chalk(sy){return '20+C+M+B+'+p2((sy+1)%100);}
+  var C={
+    nativity:{why:"Christmas Day celebrates the birth of Jesus in Bethlehem, God becoming a child. The Church keeps it as one long feast, and the season only begins here.",tradition:"Go to Christmas Mass, then gather at the creche and place the Christ Child in the manger. Sing Happy Birthday to Jesus.",prayer:["Lord Jesus, born for us in a stable,","make room for you in our home today.","Keep us close to you and to one another. Amen."]},
+    stephen:{why:"Stephen was a deacon and the first Christian to die for the faith, praying for the people who threw the stones. The day after Christmas shows what the Child's coming would cost his friends. The carol Good King Wenceslas is set on this very day.",tradition:"Give something away today. Tip generously, bring a meal to a neighbor, or donate toys and coats the family has outgrown.",prayer:["St. Stephen, you forgave those who hurt you.","Teach us to give freely and forgive quickly.","Lord Jesus, receive our hearts. Amen."]},
+    john:{why:"John, the beloved disciple, wrote the Gospel that says the Word became flesh and lived among us. He stood by Mary at the cross. An old story says he blessed a cup of poisoned wine and was not harmed.",tradition:"Bless wine or grape juice for the family table, say the words 'Drink the love of St. John,' and share a sip around the circle.",prayer:["St. John, friend of Jesus,","help us stay close to him when it is hard.","May love be the mark of our home. Amen."]},
+    innocents:{why:"The Holy Innocents were the baby boys of Bethlehem killed by King Herod, and the Church honors them as its youngest martyrs. The feast reminds us that Christ came into a world that needed rescuing, and that every child is precious.",tradition:"Honor the youngest child today. Let them pick the dessert and light the family candle, then pray for all unborn and endangered children.",prayer:["Lord, you love the smallest ones.","Protect every child, born and unborn,","and comfort families who grieve. Amen."]},
+    becket:{why:"Thomas Becket was the archbishop of Canterbury who stood up to King Henry II to defend the Church, and he was killed in his cathedral in 1170. He shows that doing what is right can cost something and is still worth it.",tradition:"Write a short thank-you note to someone who stood up for what was right, at work, at school or at church.",prayer:["St. Thomas, brave shepherd,","give us courage to speak the truth with love","and to stay faithful when it costs us. Amen."]},
+    octave6:{why:"The Church keeps Christmas for eight days as if it were one long day, called the Octave. Today is the sixth day of it. The Church does not hurry away from the manger, and neither do we.",tradition:"Read the Christmas Gospel aloud at dinner (Luke 2) and ask each person which part they noticed this year.",prayer:["Lord of the long Christmas day,","slow our hearts down so we can enjoy you.","Stay with us at this table. Amen."]},
+    holyfamily:{why:"The Holy Family feast looks at Jesus, Mary and Joseph in the quiet home at Nazareth. It invites every family to be a small church at home, with ordinary days full of prayer, work and love.",tradition:"Share a family dinner with the phones put away and take a family photo. End the meal with a Hail Mary or a simple family blessing.",prayer:["Jesus, Mary and Joseph,","bless our home and hold us together.","Make our family a place of peace and welcome. Amen."]},
+    sylvester:{why:"Sylvester I was pope in the early 300s, when Christians could finally worship in the open after years of persecution. Today also closes the civil year, which makes it a good night to look back and say thank you.",tradition:"Gather and name three thank-yous and three best moments from the year. Pray the Te Deum or a simple thank-you prayer before midnight.",prayer:["Thank you, Lord, for this year,","for the joys and for what taught us patience.","Hold the year to come in your hands. Amen."]},
+    mary:{why:"Eight days after Christmas the Church honors Mary with her greatest title, Mother of God, because her Son is truly God. It is also the day the Child was named, and the World Day of Peace.",tradition:"Go to Mass if you can. Pray a Hail Mary together and give each person a short blessing for the new year.",prayer:["Holy Mary, Mother of God,","pray for us at the start of this new year.","Bring us your Son and bring us peace. Amen."]},
+    basil:{why:"Basil the Great and Gregory Nazianzen were close friends and bishops in the 300s who taught clearly that Jesus is truly God, and who cared for the poor. Both are Doctors of the Church.",tradition:"Learn about a Doctor of the Church or read something wise aloud together, then talk about what is worth learning for life.",prayer:["Lord, give us wise minds and warm hearts,","like Basil and Gregory, true friends in you.","Help us learn and love together. Amen."]},
+    holyname:{why:"On the eighth day the Child was named Jesus, as the angel had told Mary and Joseph. The name means God saves. Today the Church honors that name above every other.",tradition:"Look up the meaning of each family member's name and patron saint, then bless the home by tracing a cross over the front door.",prayer:["Jesus, name above every name,","be on our lips when we speak","and in our hearts when we are afraid. Amen."]},
+    seton:{why:"Elizabeth Ann Seton was born in New York in 1774. She was a widow and mother of five who became Catholic and started the first free Catholic school for girls in the United States. She is the first native-born American saint.",tradition:"Do something kind for a mother or a teacher today: a note, a meal, or an offer to help.",prayer:["St. Elizabeth Ann, mother and teacher,","show us how to love our families and our neighbors","with a brave and ordinary faith. Amen."]},
+    neumann:{why:"John Neumann came from Bohemia to serve immigrants in America and became bishop of Philadelphia. He built Catholic schools and visited his far-flung parishes on foot and by wagon.",tradition:"Help a newcomer or a student today. Then set out the chalk and move the three Magi close to the creche, since tomorrow is Epiphany.",prayer:["St. John Neumann, friend of newcomers,","help us welcome the stranger and teach the young.","Lead us to the star that leads to Christ. Amen."]},
+    weekday:{why:"Today has no feast of its own in the universal calendar, so the Church simply keeps the quiet days of Christmas time. Ordinary days can be full of grace too.",tradition:"Take a short family walk to see the lights that are still up, and name one small thing you are thankful for.",prayer:["Lord, thank you for the quiet days,","for the small things that tell us you are near.","Keep Christmas in our home. Amen."]},
+    twelfthnight:{why:"This is the eve of Epiphany, called Twelfth Night, the old end of the Christmas feasting. Tomorrow the Magi arrive at the manger.",tradition:"Get the chalk ready, move the three Magi next to the creche, and bake or buy a king cake for tomorrow.",prayer:["Lord, on this last evening of Christmas,","thank you for the gift of your Son.","Lead us to him as you led the Magi. Amen."]},
+    epiphany:{why:"Epiphany means showing. The Magi followed a star to Bethlehem and gave gold, frankincense and myrrh, showing that the Child is King for every nation. In many places this is the high point of the Christmas season.",tradition:"Chalk the front door with {chalk}, the year with the Magi's initials, and pray 'Christ bless this house and stay with us all year.' Bring the Magi to the creche and share a king cake.",prayer:["Lord, you led the Magi by a star.","Lead us to you through all our days,","and make us a light for others. Amen."]},
+    baptism:{why:"The Baptism of the Lord ends the Christmas season. Jesus goes down into the Jordan, the heavens open, and the Father says this is my beloved Son.",tradition:"Light a candle, say the sign of the cross with a little holy water, and talk about your own baptism day.",prayer:["Father, you called Jesus your beloved Son.","Remind us that we are your children too,","and send us out to share your love. Amen."]}
+  };
+  function cardDate(sy,n,cal){return n>=13?epiphany(sy,cal):add(mk(sy,12,24),n);}
+  function card(sy,n,cal){
+    var date=cardDate(sy,n,cal),f=feastFor(date,cal);
+    if(n>=13)f={key:'epiphany',name:'Epiphany of the Lord',rank:'Solemnity',note:''};
+    var c=C[f.key]||C.weekday;
+    return {n:n,date:date,label:label(date),short:short(date),feast:f,why:c.why,tradition:c.tradition.replace('{chalk}',chalk(sy)),prayer:c.prayer,
+      gift:n>=13?'gold, frankincense, and myrrh':GIFTS[n],count:n>=13?3:n,verse:verse(n),
+      onDay:n>=13?0:giftsOnDay(n),through:n>=13?364:giftsThrough(n)};
+  }
+  return {mk:mk,parse:parse,add:add,diff:diff,dow:dow,label:label,short:short,holyFamily:holyFamily,epiphany:epiphany,baptism:baptism,seasonInfo:seasonInfo,
+    feastFor:feastFor,giftsOnDay:giftsOnDay,giftsThrough:giftsThrough,verse:verse,chalk:chalk,card:card,cardDate:cardDate,content:C,GIFTS:GIFTS};
+})();
+</script>
+<script>
+(function(){
+  var qs=new URLSearchParams(location.search);
+  var DEMO=qs.get('date')&&TD.parse(qs.get('date'))?qs.get('date'):'';
+  function todayStr(){
+    if(DEMO)return DEMO;
+    var d=new Date();return TD.mk(d.getFullYear(),d.getMonth()+1,d.getDate());
+  }
+  var KD='appaday.223.done',KS='appaday.223.settings';
+  function load(k,def){try{var v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?v:def;}catch(e){return def;}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  var settings=load(KS,{cal:'us'});
+  if(qs.get('cal')==='us'||qs.get('cal')==='universal')settings.cal=qs.get('cal');
+  if(settings.cal!=='universal')settings.cal='us';
+  var doneAll=load(KD,{});
+  var S={tab:'today',sel:0};
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function doneList(sy){var a=doneAll[sy];return Array.isArray(a)?a:[];}
+  function info(){return TD.seasonInfo(todayStr(),settings.cal);}
+  function defaultSel(inf){return inf.window==='before'?1:inf.n;}
+  function isDone(sy,n){return doneList(sy).indexOf(n)>=0;}
+
+  function banner(inf){
+    var t=todayStr();
+    if(inf.window==='before'){
+      var n=inf.days;
+      return '<div class="banner"><b id="bnr">'+n+' day'+(n===1?'':'s')+' until Christmas</b><br>Preview the cards now. They can be marked from their own dates.</div>';
+    }
+    if(inf.window==='day')return '<div class="banner"><b id="bnr">Day '+inf.n+' of 12</b> &middot; '+esc(TD.label(t))+'</div>';
+    if(inf.window==='epiphany')return '<div class="banner epi"><b id="bnr">Epiphany of the Lord</b> &middot; '+esc(TD.label(t))+'</div>';
+    return '<div class="banner"><b id="bnr">The Christmas season continues until the Baptism of the Lord</b> on '+esc(TD.label(inf.baptism))+'.</div>';
+  }
+  function renderToday(){
+    var inf=info(),sy=inf.sy,t=todayStr(),n=S.sel||defaultSel(inf),c=TD.card(sy,n,settings.cal),dn=isDone(sy,n),h='';
+    h+=banner(inf);
+    h+='<div class="ribbon" id="ribbon">';
+    for(var i=1;i<=13;i++){
+      var isT=(inf.window==='day'&&inf.n===i)||((inf.window==='epiphany'||inf.window==='after')&&i===13&&inf.window==='epiphany');
+      h+='<button type="button" class="dotb'+(isDone(sy,i)?' done':'')+(isT?' today':'')+(i===n?' sel':'')+(i===13?' k13':'')+'" data-n="'+i+'" aria-label="'+(i===13?'Epiphany':'Day '+i)+(isDone(sy,i)?', done':'')+'"><span class="dot">'+(i===13?'E':i)+'</span></button>';
+    }
+    h+='</div>';
+    var open=c.date<=t;
+    h+='<article class="card" id="card" data-n="'+n+'"><div class="kicker">'+(n===13?'Epiphany':'Day '+n+' of 12')+' &middot; '+esc(c.label)+'</div>';
+    h+='<h2 id="feast">'+esc(c.feast.name)+'</h2><div class="rank">'+esc(c.feast.rank)+'</div>';
+    if(c.feast.note)h+='<div class="note" id="fnote">'+esc(c.feast.note)+'</div>';
+    if(c.feast.key==='epiphany'&&n<=12)h+='<div class="banner epi" id="epiBanner" style="margin:.7rem 0 0"><b>Epiphany of the Lord today</b><br>The Magi have arrived.<br><button type="button" id="openEpi">Open the Epiphany card</button></div>';
+    h+='<div class="sec"><h4>Why it matters</h4><p>'+esc(c.why)+'</p></div>';
+    h+='<div class="sec"><h4>Family tradition</h4><p id="trad">'+esc(c.tradition)+'</p></div>';
+    h+='<div class="sec"><h4>Prayer</h4><p class="prayer">'+c.prayer.map(function(l){return '<span>'+esc(l)+'</span>';}).join('')+'</p></div>';
+    h+='<div class="actions"><button class="btn" id="prev" type="button" aria-label="Previous day"'+(n<=1?' disabled':'')+'>&larr;</button>';
+    h+='<button class="btn main'+(dn?' on':'')+'" id="didit" type="button"'+(open?'':' disabled')+' aria-pressed="'+(dn?'true':'false')+'">'+(!open?'Opens '+esc(c.short):dn?'Done - tap to undo':'We did it')+'</button>';
+    h+='<button class="btn" id="next" type="button" aria-label="Next day"'+(n>=13?' disabled':'')+'>&rarr;</button></div></article>';
+    if(n<=12){
+      h+='<div class="tally" id="tally"><div class="pips">';
+      for(var j=1;j<=12;j++)h+='<span class="pip'+(j<=n?' lit':'')+(j===n?' cur':'')+'">'+j+'</span>';
+      h+='</div><div class="tline"><span id="today-count"><b>'+c.onDay+'</b> gift'+(c.onDay===1?'':'s')+' on this day</span> &middot; <span id="total">Total so far: <b>'+c.through+'</b> of 364</span></div></div>';
+    }else{
+      h+='<div class="tally" id="tally"><div class="tline">All twelve days: <b>364</b> gifts in the carol. Three more arrive today: gold, frankincense and myrrh.</div></div>';
+    }
+    var v=esc(c.verse),g=esc(c.gift);
+    if(n<=12){var idx=v.indexOf(': ');v=idx>0?v.slice(0,idx+2)+'<em>'+v.slice(idx+2)+'</em>':v;}
+    h+='<div class="verse" id="verse">'+v+'</div>';
+    $('app').innerHTML=h;
+  }
+  function renderBrowse(){
+    var inf=info(),sy=inf.sy,h='<div class="list" id="browse">';
+    for(var i=1;i<=13;i++){
+      var c=TD.card(sy,i,settings.cal);
+      h+='<button type="button" class="item'+(isDone(sy,i)?' done':'')+'" data-n="'+i+'"><span class="dot">'+(i===13?'E':i)+'</span><span class="t"><b>'+esc(c.feast.name)+'</b><small>'+(i===13?'Epiphany':'Day '+i)+' &middot; '+esc(c.label)+(isDone(sy,i)?' &middot; done':'')+'</small></span></button>';
+    }
+    $('app').innerHTML=h+'</div>';
+  }
+  function renderPrint(){
+    var inf=info(),sy=inf.sy,h='<h1>Twelve Days of Christmas, '+sy+'-'+(sy+1)+'</h1><div class="sub">'+doneList(sy).filter(function(x){return x<=12;}).length+' of 12 days marked done. Twelve Days Companion, AppADay 223.</div>';
+    for(var i=1;i<=13;i++){
+      var c=TD.card(sy,i,settings.cal);
+      h+='<div class="pr"><b>['+(isDone(sy,i)?'X':' ')+'] '+(i===13?'Epiphany':'Day '+i)+', '+esc(c.label)+': '+esc(c.feast.name)+'</b><br>'+esc(c.tradition)+'</div>';
+    }
+    $('printview').innerHTML=h;
+  }
+  function render(){
+    $('tabToday').setAttribute('aria-selected',S.tab==='today');
+    $('tabBrowse').setAttribute('aria-selected',S.tab==='browse');
+    if(S.tab==='today')renderToday();else renderBrowse();
+    renderPrint();
+  }
+  function toast(m){var t=$('toast');t.textContent=m;t.className='toast show';clearTimeout(toast.h);toast.h=setTimeout(function(){t.className='toast';},1800);}
+  function toggleDone(){
+    var inf=info(),sy=inf.sy,n=S.sel||defaultSel(inf),a=doneList(sy).slice(),i=a.indexOf(n);
+    if(TD.cardDate(sy,n,settings.cal)>todayStr())return;
+    if(i>=0)a.splice(i,1);else a.push(n);
+    doneAll[sy]=a;save(KD,doneAll);render();
+  }
+  function shareText(){
+    var inf=info(),sy=inf.sy,a=doneList(sy).filter(function(x){return x<=12;}),mx=0,i;
+    for(i=0;i<a.length;i++)if(a[i]>mx)mx=a[i];
+    var url='https://augustineiacopelli.github.io/appaday-223-twelve-days/';
+    return 'Twelve Days Companion: our family has marked '+a.length+' of 12 days this Christmas season. '+url;
+  }
+  function copyText(s){
+    function fb(){var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);toast('Copied');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){toast('Copied');},fb);}else fb();
+  }
+  function setSel(n){S.sel=Math.max(1,Math.min(13,n));render();}
+  $('app').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    if(b.id==='didit')return toggleDone();
+    if(b.id==='prev')return setSel((S.sel||defaultSel(info()))-1);
+    if(b.id==='next')return setSel((S.sel||defaultSel(info()))+1);
+    if(b.id==='openEpi')return setSel(13);
+    if(b.dataset.n){S.tab='today';return setSel(+b.dataset.n);}
+  });
+  $('tabToday').onclick=function(){S.tab='today';render();};
+  $('tabBrowse').onclick=function(){S.tab='browse';render();};
+  $('btnPrint').onclick=function(){renderPrint();window.print();};
+  $('btnShare').onclick=function(){
+    var s=shareText();
+    if(navigator.share){navigator.share({title:'Twelve Days Companion',text:s}).catch(function(){});}else copyText(s);
+  };
+  function openSet(){
+    document.querySelectorAll('input[name=cal]').forEach(function(r){r.checked=r.value===settings.cal;});
+    var l=$('testDateLine');if(DEMO){l.style.display='block';l.textContent='Test date in use: '+DEMO;}
+    $('resetConfirm').style.display='none';$('settings').classList.add('open');
+  }
+  function closeSet(){$('settings').classList.remove('open');}
+  $('gear').onclick=openSet;$('closeSet').onclick=closeSet;
+  $('settings').addEventListener('click',function(e){if(e.target===$('settings'))closeSet();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSet();});
+  document.querySelectorAll('input[name=cal]').forEach(function(r){r.onchange=function(){if(r.checked){settings.cal=r.value;save(KS,settings);S.sel=0;render();}};});
+  $('resetAsk').onclick=function(){$('resetConfirm').style.display='block';};
+  $('resetNo').onclick=function(){$('resetConfirm').style.display='none';};
+  $('resetYes').onclick=function(){doneAll={};save(KD,doneAll);$('resetConfirm').style.display='none';closeSet();render();toast('Progress reset');};
+  render();
+})();
+</script>
+</body>
+</html>
